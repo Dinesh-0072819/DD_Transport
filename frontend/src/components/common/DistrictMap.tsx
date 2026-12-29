@@ -28,7 +28,7 @@ export const DistrictMap: React.FC<DistrictMapProps> = ({ selected, onSelect, zo
       {districts.map((d, index) => (
         <path key={d.name} d={d.path} fillRule="evenodd"
           className={`district-area ${selected === d.name ? 'is-selected' : ''} ${onSelect ? 'is-interactive' : ''}`}
-          fill={selected === d.name ? '#a65b28' : ['#29485b','#304e60','#365669','#274457'][index % 4]}
+          fill={selected === d.name ? '#387854' : ['#294b43','#305449','#365c4f','#27483d'][index % 4]}
           stroke="#8eafba" strokeWidth=".8" strokeLinejoin="round"
           tabIndex={onSelect ? 0 : undefined} role={onSelect ? 'button' : undefined}
           aria-label={onSelect ? d.name : undefined} aria-pressed={onSelect ? selected === d.name : undefined}

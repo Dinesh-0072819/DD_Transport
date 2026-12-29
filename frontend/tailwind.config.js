@@ -8,10 +8,10 @@ export default {
     extend: {
       colors: {
         brand: {
-          navy: '#101D35',
-          navyLight: '#192B46',
-          orange: '#FF7A00',
-          orangeHover: '#E06C00',
+          navy: 'rgb(var(--brand-navy, 16 29 53) / <alpha-value>)',
+          navyLight: 'rgb(var(--brand-navy-light, 25 43 70) / <alpha-value>)',
+          orange: 'rgb(var(--brand-accent, 255 122 0) / <alpha-value>)',
+          orangeHover: 'rgb(var(--brand-accent-hover, 224 108 0) / <alpha-value>)',
           lightGrey: '#F5F6F8',
           darkText: '#252D3A',
           border: '#E2E8F0',

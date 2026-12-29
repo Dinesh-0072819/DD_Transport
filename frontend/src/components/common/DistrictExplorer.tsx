@@ -11,8 +11,8 @@ export const DistrictExplorer: React.FC = () => {
       <div className="district-explorer-inner">
         <div className="district-explorer-copy">
           <div className="route-eyebrow"><Route size={16} /> TAMIL NADU ROAD ATLAS</div>
-          <h2 id="district-explorer-title">Explore the district map.</h2>
-          <p>Choose a district on the map to plan a lorry pickup or delivery. Zoom in to explore smaller districts.</p>
+          <h2 id="district-explorer-title">The Tamil Nadu freight atlas.</h2>
+          <p>Select a district to plan a freight delivery. Zoom in for a closer look at smaller districts.</p>
           <label htmlFor="district-select">Select a district</label>
           <select id="district-select" value={selected} onChange={e => { setSelected(e.target.value); setZoom(2); }}>
             {districtNames.map(name => <option key={name}>{name}</option>)}

@@ -24,6 +24,7 @@ import {
 import { WebsiteSettings, Vehicle, ServiceItem } from '../types';
 import { RouteExplorer } from '../components/common/RouteExplorer';
 import { DistrictExplorer } from '../components/common/DistrictExplorer';
+import { TransportHero } from '../components/common/TransportHero';
 
 interface HomePageProps {
   settings: WebsiteSettings;
@@ -161,34 +162,7 @@ export const HomePage: React.FC<HomePageProps> = ({ settings, vehicles, services
 
   return (
     <div className="bg-slate-50 text-brand-darkText">
-      {/* SECTION 1: HERO SECTION */}
-      <section className="transport-hero">
-        <div className="hero-photo" aria-hidden="true">
-          <img src="/images/dd_truck_action.jpg" alt="" />
-        </div>
-        <div className="hero-shade" aria-hidden="true" />
-        <div className="hero-grid" aria-hidden="true" />
-        <div className="hero-content">
-          <div className="hero-kicker"><span className="hero-kicker-line" /> DD TRANSPORT <span className="hero-kicker-divider">/</span> SIVAKASI</div>
-          <h1>Freight across <span>Tamil Nadu.</span></h1>
-          <p>Dedicated lorries for industrial, commercial and agricultural loads. Explore districts, compare freight corridors and request a quote for your next dispatch.</p>
-          <div className="hero-actions">
-            <Link to="/quote" className="hero-primary"><Truck size={19} /> Get a Quote <ArrowRight size={17} /></Link>
-            <Link to="/fleet" className="hero-secondary">Explore the Fleet <ArrowRight size={17} /></Link>
-          </div>
-          <a href={`tel:${cleanPhone}`} className="hero-phone"><Phone size={15} /> Call {settings.primaryPhone}</a>
-        </div>
-        <div className="hero-caption" aria-hidden="true">
-          <span className="hero-caption-line" />
-          <span>DD FLEET <b> / </b> ROAD SERIES</span>
-        </div>
-        <div className="hero-bottom">
-          <div><ShieldCheck size={20} /><span>Secure transit</span></div>
-          <div><Truck size={20} /><span>Dedicated fleet</span></div>
-          <div><Clock size={20} /><span>Timely delivery</span></div>
-          <div><MapPin size={20} /><span>Interstate routes</span></div>
-        </div>
-      </section>
+      <TransportHero phone={settings.primaryPhone} />
 
       <DistrictExplorer />
       <RouteExplorer />
@@ -230,7 +204,7 @@ export const HomePage: React.FC<HomePageProps> = ({ settings, vehicles, services
                 <span>About DD Transport</span>
               </div>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-navy tracking-tight leading-tight">
-                Your Direct Link to Reliable Full Truck Load Logistics
+                From Sivakasi to the open road.
               </h2>
               <p className="text-base text-gray-600 leading-relaxed">
                 Headquartered in Sivakasi—the manufacturing capital for matches, fireworks, commercial printing, and corrugated packaging—<strong>DD Transport</strong> was founded by <strong>Prop. P. Mariappan</strong> with a dedicated pledge: complete cargo protection, transparent freight rates, and unfailing punctuality.
@@ -278,7 +252,7 @@ export const HomePage: React.FC<HomePageProps> = ({ settings, vehicles, services
               What We Move
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-navy tracking-tight mt-3">
-              Comprehensive Transportation Services
+              Freight services for every load.
             </h2>
             <p className="text-base text-gray-600 mt-3">
               Engineered for manufacturers, traders, and agricultural distributors requiring dedicated lorries and prompt freight delivery.
@@ -366,7 +340,7 @@ export const HomePage: React.FC<HomePageProps> = ({ settings, vehicles, services
                 Verified Vehicles
               </span>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-navy tracking-tight mt-3">
-                Our Lorry Fleet
+                Meet the DD fleet.
               </h2>
               <p className="text-sm text-gray-600 mt-2 max-w-xl">
                 Inspect our multi-axle trucks, registration numbers, and load capacities. Each vehicle is road-tested, insured, and verified.
@@ -454,7 +428,7 @@ export const HomePage: React.FC<HomePageProps> = ({ settings, vehicles, services
               Core Principles
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-3">
-              Why Choose DD Transport?
+              The DD Transport difference.
             </h2>
             <p className="text-base text-gray-300 mt-3">
               Delivering authentic reliability, disciplined schedules, and dedicated lorry fleet solutions across Tamil Nadu and South India.
@@ -489,7 +463,7 @@ export const HomePage: React.FC<HomePageProps> = ({ settings, vehicles, services
               Step-by-Step
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-navy tracking-tight mt-3">
-              Our Transportation Process
+              From request to delivery.
             </h2>
             <p className="text-base text-gray-600 mt-3">
               How we ensure seamless, punctual, and safe delivery from your warehouse dock to consignee gates.
@@ -614,7 +588,7 @@ export const HomePage: React.FC<HomePageProps> = ({ settings, vehicles, services
               Client Feedback
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-navy tracking-tight mt-3">
-              Trusted by Leading Consignors
+              What our consignors say.
             </h2>
             <p className="text-base text-gray-600 mt-3">
               Hear from manufacturing directors, printing presses, and traders across Tamil Nadu who rely on DD Transport.

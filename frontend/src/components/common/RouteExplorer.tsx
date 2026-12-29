@@ -17,7 +17,7 @@ export const RouteExplorer: React.FC = () => {
       <div className="route-explorer-inner">
         <div className="route-explorer-heading">
           <div><div className="route-eyebrow"><Route size={16} /> ROAD NETWORK</div>
-            <h2 id="route-explorer-title">Explore a freight route.</h2>
+            <h2 id="route-explorer-title">Plan your next corridor.</h2>
             <p>Select a corridor to view its estimated journey and request a quote.</p>
           </div>
           <Link to="/routes" className="route-all-link">All routes <ArrowRight size={16} /></Link>
@@ -31,7 +31,7 @@ export const RouteExplorer: React.FC = () => {
               </button>
             ))}
           </div>
-          <div className="route-detail" aria-live="polite">
+          <div className="route-detail" key={selected} aria-live="polite">
             <div className="route-map-line"><span /><i /><span /></div>
             <div className="route-endpoints"><strong>{route.from}</strong><strong>{route.to}</strong></div>
             <div className="route-metrics"><span><Route size={16} /> {route.distance}</span><span><Clock size={16} /> {route.time}</span></div>
