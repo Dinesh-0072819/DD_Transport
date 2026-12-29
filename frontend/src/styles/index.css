@@ -311,3 +311,33 @@ h1, h2, h3, h4, h5, h6 {
 @media (max-width: 700px) {
   .wheel-state-map { right: 8%; top: 12%; width: 58vw; height: 46%; }
 }
+
+/* Full-screen Tamil Nadu district map, with the wheel in the foreground. */
+.wheel-intro {
+  background: radial-gradient(ellipse at 50% 42%,#304b60 0%,#192d41 48%,#101c2b 100%);
+}
+.wheel-intro::before {
+  background-image: linear-gradient(rgba(176,198,210,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(176,198,210,.06) 1px,transparent 1px);
+  background-size: 40px 40px;
+}
+.wheel-state-map, .wheel-scene:has(.wheel-fallback)::before {
+  position: absolute;
+  inset: 2% 2% 5%;
+  width: 96%;
+  height: 93%;
+  z-index: 0;
+  opacity: .95;
+  filter: none;
+  pointer-events: none;
+}
+.wheel-state-map img { width: 100%; height: 100%; object-fit: contain; }
+.wheel-canvas { z-index: 1; }
+.wheel-fallback { z-index: 1; top: 62%; }
+.wheel-intro-brand { top: 3%; left: 3%; font-size: clamp(1rem,2vw,1.7rem); }
+.wheel-intro-brand small { font-size: .6rem; }
+.wheel-intro-line { bottom: 3%; }
+@media (max-width: 700px) {
+  .wheel-state-map { inset: 5% 1% 5%; width: 98%; height: 90%; }
+  .wheel-intro-brand { top: 1%; left: 3%; }
+  .wheel-intro-brand small { display: none; }
+}
