@@ -1,3 +1,4 @@
+import { publicBrandLogo } from '../services/brandLogo';
 import React, { useState } from 'react';
 import {
   Phone,
@@ -77,7 +78,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ settings }) => {
               <div className="flex items-center space-x-3.5 mb-4">
                 <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden border-2 border-brand-orange bg-white shadow-md flex items-center justify-center shrink-0">
                   <img
-                    src={settings.logoUrl || '/images/dd_logo.jpg'}
+                    src={publicBrandLogo(settings.logoUrl)}
                     alt="DD Transport Logo"
                     className="w-full h-full object-cover"
                   />

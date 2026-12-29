@@ -1,3 +1,4 @@
+import { publicBrandLogo } from '../../services/brandLogo';
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Phone, MessageCircle, Menu, X, Truck, ChevronRight } from 'lucide-react';
@@ -91,7 +92,7 @@ export const Navbar: React.FC<NavbarProps> = ({ settings }) => {
             <Link to="/" className="flex items-center space-x-3.5 group">
               <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden border-2 border-brand-orange bg-white shadow-md flex items-center justify-center shrink-0">
                 <img
-                  src={settings.logoUrl || '/images/dd_logo.jpg'}
+                  src={publicBrandLogo(settings.logoUrl)}
                   alt="DD Transport Logo"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 />

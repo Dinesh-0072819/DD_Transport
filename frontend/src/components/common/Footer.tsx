@@ -1,3 +1,4 @@
+import { publicBrandLogo } from '../../services/brandLogo';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin, MessageCircle, Clock, ShieldCheck, ChevronRight, Lock } from 'lucide-react';
@@ -53,7 +54,7 @@ export const Footer: React.FC<FooterProps> = ({ settings }) => {
             <div className="flex items-center space-x-3.5">
               <div className="w-14 h-14 rounded-xl overflow-hidden border-2 border-brand-orange bg-white shadow-md flex items-center justify-center shrink-0">
                 <img
-                  src={settings.logoUrl || '/images/dd_logo.jpg'}
+                  src={publicBrandLogo(settings.logoUrl)}
                   alt="DD Transport Logo"
                   className="w-full h-full object-cover"
                 />
