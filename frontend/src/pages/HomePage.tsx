@@ -1,3 +1,4 @@
+import { TransportDirectoryCard } from '../components/common/TransportDirectoryCard';
 import { CorridorFeature } from '../components/common/CorridorFeature';
 import React from 'react';
 import { Link } from 'react-router-dom';
@@ -167,6 +168,10 @@ export const HomePage: React.FC<HomePageProps> = ({ settings, vehicles, services
 
       <DistrictExplorer />
       <RouteExplorer />
+
+      <div className="homepage-road-directory">
+        <TransportDirectoryCard settings={settings} />
+      </div>
 
       {/* SECTION 2: COMPANY INTRODUCTION */}
       <section className="py-16 lg:py-24 bg-white">
