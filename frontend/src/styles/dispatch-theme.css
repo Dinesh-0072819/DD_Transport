@@ -216,3 +216,52 @@
 .public-transport-site .route-metrics svg, .public-transport-site .route-detail p svg { color: #dfbf83; }
 .district-area.is-selected { stroke: #e6c583; }
 .district-area.is-interactive:hover, .district-area.is-interactive:focus { stroke: #e6c583; }
+
+/* Fine gold framing for the homepage fleet scene. */
+.dispatch-hero-inner { min-height: clamp(550px, calc(100svh - 130px), 880px); padding: clamp(4rem,8vw,8rem) max(8%, calc((100% - 1380px)/2)); }
+.dispatch-gold-frame {
+  position: absolute; inset: 4% 5.5%; z-index: 2; pointer-events: none;
+  border-top: 1px solid #d1ad694f; border-bottom: 1px solid #d1ad694f;
+}
+.dispatch-gold-frame::before, .dispatch-gold-frame::after {
+  content: ''; position: absolute; top: 8%; bottom: 8%; width: 1px;
+  background: linear-gradient(transparent,#d1ad6955 15%,#d1ad6955 85%,transparent);
+}
+.dispatch-gold-frame::before { left: 0; }
+.dispatch-gold-frame::after { right: 0; }
+.dispatch-gold-frame i { position: absolute; width: 30px; height: 24px; border-color: #d6b778; border-style: solid; border-width: 0; }
+.dispatch-gold-frame i:nth-child(1) { left: 0; top: -1px; border-top-width: 1px; border-left-width: 1px; }
+.dispatch-gold-frame i:nth-child(2) { right: 0; top: -1px; border-top-width: 1px; border-right-width: 1px; }
+.dispatch-gold-frame i:nth-child(3) { left: 0; bottom: -1px; border-bottom-width: 1px; border-left-width: 1px; }
+.dispatch-gold-frame i:nth-child(4) { right: 0; bottom: -1px; border-bottom-width: 1px; border-right-width: 1px; }
+.dispatch-copy h1 { color: #f8f0df; line-height: .98; }
+.public-transport-site .dispatch-copy h1 em {
+  color: #e2c38a; background: linear-gradient(110deg,#bd9551,#f4dda5 56%,#cba466);
+  background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.dispatch-kicker { color: #dec18b; letter-spacing: .24em; }
+.dispatch-kicker span { width: 42px; background: #d1ad69; }
+.dispatch-kicker::after { content: '◆'; font-size: .48rem; margin-left: .25rem; color: #d1ad69; }
+.public-transport-site .dispatch-primary {
+  background: linear-gradient(115deg,#c8a465,#ead195); border: 1px solid #e9cf93;
+  box-shadow: 0 0 0 3px #25231e, 0 0 0 4px #b893565e;
+  text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; padding: 1rem 1.25rem;
+}
+.public-transport-site .dispatch-secondary { border-color: #c6a76f88; color: #f4dfb5; background: #24242444; }
+.dispatch-photo-top { top: 8%; right: 8%; color: #f1dbaf; }
+.dispatch-photo-bottom { right: 8%; bottom: 8%; color: #f8ecd5; }
+.dispatch-photo-bottom small, .dispatch-photo-index { color: #dfbf83; }
+@media (max-width: 900px) {
+  .dispatch-hero-inner { min-height: 540px; padding: 2.5rem 8%; }
+  .dispatch-gold-frame { inset: 2.5% 4%; }
+  .dispatch-copy { padding-top: 9rem; }
+  .dispatch-photo-top { top: 5%; right: 7%; }
+}
+@media (max-width: 480px) {
+  .dispatch-hero-inner { min-height: 510px; }
+  .dispatch-gold-frame i { width: 18px; height: 16px; }
+  .public-transport-site .dispatch-primary { letter-spacing: .07em; padding: .8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dispatch-primary, .dispatch-secondary { transition: none; }
+}

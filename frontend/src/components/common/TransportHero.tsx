@@ -14,9 +14,10 @@ export const TransportHero: React.FC<{ phone: string }> = ({ phone }) => {
   return (
     <section className="dispatch-hero" aria-labelledby="dispatch-title">
       <div className="dispatch-hero-inner">
+        <div className="dispatch-gold-frame" aria-hidden="true"><i /><i /><i /><i /></div>
         <div className="dispatch-copy">
           <div className="dispatch-kicker"><span /> DD TRANSPORT <b>/</b> SIVAKASI</div>
-          <h1 id="dispatch-title">Freight with<br /><em>precision.</em></h1>
+          <h1 id="dispatch-title">Your load.<br /><em>Our road.</em></h1>
           <p key={load.label} className="dispatch-description">{load.description} Across Tamil Nadu and interstate routes.</p>
           <div className="dispatch-actions">
             <Link className="dispatch-primary" to={`/quote?service=${encodeURIComponent(load.service)}`}><Truck size={18} /> Request a quote <ArrowRight size={17} /></Link>
