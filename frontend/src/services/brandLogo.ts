@@ -1,6 +1,4 @@
-/** Keep custom settings logos while updating the original default mark. */
-export function publicBrandLogo(logoUrl?: string): string {
-  return !logoUrl || logoUrl === '/images/dd_logo.jpg'
-    ? '/images/dd-logo-bright-gold-blue.png'
-    : logoUrl;
+/** Public website branding. Admin settings remain available to the operations console. */
+export function publicBrandLogo(_savedLogoUrl?: string): string {
+  return '/images/dd-logo-bright-gold-blue.png';
 }
