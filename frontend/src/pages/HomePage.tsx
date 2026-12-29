@@ -514,7 +514,7 @@ export const HomePage: React.FC<HomePageProps> = ({ settings, vehicles, services
             </div>
             {/* 2nd: Lorry Image */}
             <div className="rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-brand-navy flex flex-col justify-between">
-              <CorridorFeature />
+              <img src="/images/dd_lorry_only.jpg" alt="DD Transport Ashok Leyland Taurus 10 Wheeler" className="w-full h-auto block" />
               <div className="bg-brand-navy p-4 flex items-center justify-between border-t border-brand-orange/30">
                 <span className="text-white font-bold text-sm">
                   Ashok Leyland Taurus 10-Wheeler (TN 28 AD 2467)

@@ -22,14 +22,14 @@ export const DistrictMap: React.FC<DistrictMapProps> = ({ selected, onSelect, zo
       role={onSelect ? 'group' : 'img'} aria-label="Tamil Nadu district map">
       <defs>
         <pattern id={`map-grid-${id}`} width="9" height="9" patternUnits="userSpaceOnUse">
-          <path d="M 9 0 H 0 V 9" fill="none" stroke="#a7c9d6" strokeOpacity=".12" strokeWidth=".45" />
+          <path d="M 9 0 H 0 V 9" fill="none" stroke="#b7a68b" strokeOpacity=".12" strokeWidth=".45" />
         </pattern>
       </defs>
       {districts.map((d, index) => (
         <path key={d.name} d={d.path} fillRule="evenodd"
           className={`district-area ${selected === d.name ? 'is-selected' : ''} ${onSelect ? 'is-interactive' : ''}`}
-          fill={selected === d.name ? '#746042' : ['#343c3b','#3b4340','#424a46','#303936'][index % 4]}
-          stroke="#8eafba" strokeWidth=".8" strokeLinejoin="round"
+          fill={selected === d.name ? '#746042' : ['#343635','#3b3d3b','#424440','#303230'][index % 4]}
+          stroke="#a69a84" strokeWidth=".8" strokeLinejoin="round"
           tabIndex={onSelect ? 0 : undefined} role={onSelect ? 'button' : undefined}
           aria-label={onSelect ? d.name : undefined} aria-pressed={onSelect ? selected === d.name : undefined}
           onClick={onSelect ? () => onSelect(d.name) : undefined}

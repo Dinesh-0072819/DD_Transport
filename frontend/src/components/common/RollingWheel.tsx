@@ -32,8 +32,8 @@ export const RollingWheel: React.FC<RollingWheelProps> = ({ onComplete }) => {
     scene.add(wheel);
     const rubber = new THREE.MeshStandardMaterial({ color: 0x171a1d, roughness: .89 });
     const tread = new THREE.MeshStandardMaterial({ color: 0x25282b, roughness: .95 });
-    const steel = new THREE.MeshStandardMaterial({ color: 0x9ca8b2, metalness: .7, roughness: .29 });
-    const darkSteel = new THREE.MeshStandardMaterial({ color: 0x39434d, metalness: .6, roughness: .38 });
+    const steel = new THREE.MeshStandardMaterial({ color: 0xb5aa98, metalness: .7, roughness: .29 });
+    const darkSteel = new THREE.MeshStandardMaterial({ color: 0x45423b, metalness: .6, roughness: .38 });
     const mesh = (geo: THREE.BufferGeometry, mat: THREE.Material, parent: THREE.Object3D = wheel) => {
       const object = new THREE.Mesh(geo, mat);
       parent.add(object);
@@ -85,11 +85,11 @@ export const RollingWheel: React.FC<RollingWheelProps> = ({ onComplete }) => {
     shadow.rotation.x = -Math.PI / 2;
     shadow.position.y = .015;
     scene.add(shadow);
-    scene.add(new THREE.HemisphereLight(0xffe4c5, 0x718ba8, 2.4));
+    scene.add(new THREE.HemisphereLight(0xffe4c5, 0x887c69, 2.4));
     const sun = new THREE.DirectionalLight(0xffdfae, 3.2);
     sun.position.set(5,9,6);
     scene.add(sun);
-    const rim = new THREE.DirectionalLight(0xb2d9ff, 1.6);
+    const rim = new THREE.DirectionalLight(0xe4c69a, 1.6);
     rim.position.set(-6,3,-4);
     scene.add(rim);
     const resize = () => {
