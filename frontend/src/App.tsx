@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { Navbar } from './components/common/Navbar';
+import { JourneyExperience } from './components/common/JourneyExperience';
 import { Footer } from './components/common/Footer';
 import { FloatingActions } from './components/common/FloatingWhatsApp';
 
@@ -129,6 +130,7 @@ export const App: React.FC = () => {
 
   return (
     <div className="flex flex-col min-h-screen">
+      {!isAdminPath && <JourneyExperience />}
       {/* Show Public Header on Customer Pages */}
       {!isAdminPath && <Navbar settings={settings} />}
 
