@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Phone, MessageCircle, Menu, X, Truck, ShieldCheck, ChevronRight, Volume2, VolumeX } from 'lucide-react';
+import { Phone, MessageCircle, Menu, X, Truck, ShieldCheck, ChevronRight, Volume2, VolumeX, Sun, Moon } from 'lucide-react';
 import { WebsiteSettings } from '../../types';
 import { isJourneySoundEnabled, setJourneySoundEnabled, playTruckSound } from '../../services/journeyAudio';
 
@@ -12,7 +12,18 @@ export const Navbar: React.FC<NavbarProps> = ({ settings }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [journeyStarted, setJourneyStarted] = useState(isJourneySoundEnabled);
+  const [nightRoad, setNightRoad] = useState(() => {
+    try { return localStorage.getItem('dd_road_lighting') === 'night'; } catch { return false; }
+  });
   const location = useLocation();
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('night-road', nightRoad);
+    try { localStorage.setItem('dd_road_lighting', nightRoad ? 'night' : 'day'); } catch {}
+    return () => document.documentElement.classList.remove('night-road');
+  }, [nightRoad]);
+
+  const toggleRoadLighting = () => setNightRoad(value => !value);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -141,6 +152,11 @@ export const Navbar: React.FC<NavbarProps> = ({ settings }) => {
             </nav>
 
             {/* Right Action CTA Button */}
+            <button type="button" className="road-light-toggle" onClick={toggleRoadLighting}
+              aria-pressed={nightRoad} aria-label={nightRoad ? 'Switch to daylight theme' : 'Switch to night road theme'}
+              title={nightRoad ? 'Daylight theme' : 'Night road theme'}>
+              {nightRoad ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
             <div className="hidden xl:flex items-center space-x-3">
               <button
                 type="button"

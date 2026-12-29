@@ -228,3 +228,86 @@ h1, h2, h3, h4, h5, h6 {
 @media (prefers-reduced-motion: reduce) {
   .driveby-screen { display: none; }
 }
+
+/* Rolling wheel entrance */
+.wheel-intro { position: fixed; inset: 0; z-index: 1000; overflow: hidden; background: linear-gradient(180deg,#132337 0%,#35485c 39%,#9d7255 57%,#303b47 58%,#18232f 100%); color: white; }
+.wheel-intro::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 74% 46%,rgba(255,183,110,.3),transparent 42%),linear-gradient(0deg,rgba(9,17,27,.7),transparent 30%); pointer-events: none; }
+.wheel-scene, .wheel-canvas { position: absolute; inset: 0; }
+.wheel-canvas canvas { width: 100%; height: 100%; display: block; }
+.wheel-intro-brand { position: absolute; top: 6%; left: 5%; display: flex; flex-direction: column; gap: .3rem; font-size: clamp(1.3rem,3vw,2.5rem); font-weight: 800; letter-spacing: -.045em; }
+.wheel-intro-brand small { font-size: .68rem; color: #ffb275; font-weight: 700; letter-spacing: .17em; }
+.wheel-intro-line { position: absolute; bottom: 6%; left: 5%; right: 5%; height: 2px; background: rgba(255,255,255,.2); }
+.wheel-intro-line span { display: block; height: 100%; background: #ff963f; transform-origin: left; animation: journey-load 3.65s linear both; }
+.wheel-intro--reveal { animation: wheel-reveal .55s ease-in-out both; pointer-events: none; }
+@keyframes wheel-reveal { to { opacity: 0; } }
+.wheel-fallback { position: absolute; top: 45%; left: -130px; width: 120px; height: 120px; border: 18px solid #22282e; border-radius: 50%; background: repeating-conic-gradient(#87939f 0deg 12deg,#343d47 12deg 36deg); box-shadow: 0 7px 16px #1118; animation: fallback-roll 3.65s linear both; }
+.wheel-fallback span { position: absolute; inset: 25%; border-radius: 50%; background: #a5b0bb; }
+@keyframes fallback-roll { to { left: 110%; transform: rotate(1440deg); } }
+@media (prefers-reduced-motion: reduce) { .wheel-intro { display: none; } }
+
+/* Interactive freight corridor explorer */
+.route-explorer { background: #eae7e1; padding: clamp(2rem,5vw,4.5rem) 1.5rem; color: #172333; }
+.route-explorer-inner { max-width: 1360px; margin: auto; }
+.route-explorer-heading { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1.7rem; }
+.route-eyebrow { display: flex; align-items: center; gap: .5rem; color: #a54a1d; font-size: .7rem; font-weight: 800; letter-spacing: .16em; }
+.route-explorer h2 { font-size: clamp(2rem,4vw,3.5rem); font-weight: 800; letter-spacing: -.055em; line-height: 1; margin: .6rem 0; }
+.route-explorer-heading p { color: #526071; }
+.route-all-link, .route-detail a { display: inline-flex; align-items: center; gap: .5rem; font-weight: 750; font-size: .86rem; white-space: nowrap; }
+.route-all-link:hover, .route-detail a:hover { text-decoration: underline; }
+.route-explorer-body { display: grid; grid-template-columns: minmax(230px, .8fr) 1.5fr; gap: 1rem; }
+.route-options { display: grid; gap: .5rem; }
+.route-options button { display: flex; align-items: center; gap: .75rem; text-align: left; padding: .85rem 1rem; border: 1px solid #c7c8c7; border-radius: 6px; background: #f6f4ef; font-size: .9rem; font-weight: 650; transition: background .2s, color .2s; }
+.route-options button svg { color: #bd5925; flex-shrink: 0; }
+.route-options button b { color: #bd5925; }
+.route-options button.selected { background: #18283b; color: white; border-color: #18283b; }
+.route-options button.selected svg, .route-options button.selected b { color: #ff9a50; }
+.route-detail { background: #172638; color: white; border-radius: 8px; padding: clamp(1.3rem,3vw,2.5rem); background-image: linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px); background-size: 32px 32px; }
+.route-map-line { display: flex; align-items: center; padding-top: .4rem; }
+.route-map-line span { width: 13px; height: 13px; border: 3px solid #ff9a50; border-radius: 50%; background: #172638; }
+.route-map-line i { flex: 1; border-top: 2px dashed #ff9a50; }
+.route-endpoints { display: flex; justify-content: space-between; gap: .5rem; margin-top: .6rem; font-size: clamp(.95rem,2vw,1.4rem); }
+.route-metrics { display: flex; flex-wrap: wrap; gap: .65rem; margin: 1.3rem 0 .8rem; }
+.route-metrics span { display: inline-flex; align-items: center; gap: .45rem; padding: .4rem .7rem; border: 1px solid #536173; border-radius: 4px; font-size: .82rem; }
+.route-metrics svg, .route-detail p svg { color: #ff9a50; }
+.route-detail p { display: flex; align-items: center; gap: .5rem; color: #c6d0dc; font-size: .88rem; }
+.route-detail a { margin-top: 1.25rem; background: #ff8b3b; color: #172333; padding: .7rem 1rem; border-radius: 5px; }
+.road-light-toggle { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border: 1px solid rgba(255,255,255,.22); border-radius: 50%; color: #ffad70; margin: 0 .5rem; flex-shrink: 0; }
+.road-light-toggle:hover { background: rgba(255,255,255,.1); }
+.night-road .transport-hero .hero-photo img { filter: brightness(.65) saturate(.85) contrast(1.15); }
+.night-road .transport-hero .hero-shade { background: linear-gradient(90deg,#0b1322 0%,#0b1322 24%,rgba(11,19,34,.9) 36%,rgba(11,19,34,.25) 70%),linear-gradient(0deg,#0b1322,transparent 35%); }
+.night-road .route-explorer { background: #182332; color: #f1f4f8; }
+.night-road .route-explorer-heading p, .night-road .route-eyebrow { color: #ffb275; }
+@media (max-width: 700px) {
+  .route-explorer-body { grid-template-columns: 1fr; }
+  .route-explorer-heading { align-items: start; flex-direction: column; }
+  .road-light-toggle { width: 32px; height: 32px; margin: 0 .25rem; }
+}
+@media (max-width: 767px) {
+  .night-road .transport-hero .hero-shade { background: linear-gradient(0deg,#0b1322 0%,#0b1322 27%,rgba(11,19,34,.92) 40%,rgba(11,19,34,.3) 74%,rgba(11,19,34,.12) 100%); }
+}
+.wheel-scene:has(.wheel-fallback)::before {
+  content: '';
+  position: absolute;
+  inset: 5% 12% 25%;
+  background: url('/images/tamil-nadu-road-map.svg') center / contain no-repeat;
+  opacity: .8;
+  pointer-events: none;
+}
+.wheel-state-map {
+  position: absolute;
+  z-index: 2;
+  top: 3%;
+  right: 16%;
+  width: min(43vw, 450px);
+  height: 58%;
+  object-fit: contain;
+  opacity: .9;
+  pointer-events: none;
+  filter: drop-shadow(0 0 12px rgba(255,151,70,.14));
+}
+.wheel-canvas { z-index: 1; }
+.wheel-intro-brand, .wheel-intro-line { z-index: 3; }
+.wheel-intro { background: linear-gradient(180deg,#102035 0%,#263d51 40%,#5d5650 57%,#303b47 58%,#18232f 100%); }
+@media (max-width: 700px) {
+  .wheel-state-map { right: 8%; top: 12%; width: 58vw; height: 46%; }
+}

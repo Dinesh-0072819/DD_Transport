@@ -1,34 +1,31 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { isJourneySoundEnabled, playTruckSound } from '../../services/journeyAudio';
+const RollingWheel = lazy(() => import('./RollingWheel').then(module => ({ default: module.RollingWheel })));
 
 export const JourneyExperience: React.FC = () => {
   const navigate = useNavigate();
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const [screen, setScreen] = useState<'intro' | 'route' | null>(reducedMotion ? null : 'intro');
-  const video = useRef<HTMLVideoElement>(null);
+  const [screen, setScreen] = useState<'intro' | 'route' | 'reveal' | null>(() =>
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches ? null : 'intro');
   const timer = useRef<number>();
   const busy = useRef(false);
 
   useEffect(() => {
-    if (screen !== 'intro') return;
-    const clip = video.current;
-    if (!clip) return;
-    let active = true;
-    clip.muted = !isJourneySoundEnabled();
-    void clip.play().catch(() => {
-      // Browsers commonly block audible autoplay. Keep the visual moving.
-      if (!active) return;
-      clip.muted = true;
-      void clip.play().catch(() => setScreen(null));
-    });
-    const fallback = window.setTimeout(() => setScreen(null), 7200);
-    document.body.style.overflow = 'hidden';
-    return () => {
-      active = false;
-      window.clearTimeout(fallback);
-      document.body.style.overflow = '';
-    };
+    if (screen === 'intro') {
+      // Sound is attempted on entry. Browsers may require a prior user gesture.
+      const soundTimer = window.setTimeout(() => { if (isJourneySoundEnabled()) playTruckSound('start'); }, 0);
+      const fallback = window.setTimeout(() => setScreen('reveal'), 7000);
+      return () => { window.clearTimeout(soundTimer); window.clearTimeout(fallback); };
+    }
+    if (screen === 'reveal') {
+      timer.current = window.setTimeout(() => setScreen(null), 550);
+      return () => window.clearTimeout(timer.current);
+    }
+  }, [screen]);
+
+  useEffect(() => {
+    document.body.style.overflow = screen ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
   }, [screen]);
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
@@ -52,7 +49,7 @@ export const JourneyExperience: React.FC = () => {
         window.scrollTo(0, 0);
         setScreen(null);
         busy.current = false;
-      }, 620);
+      }, 450);
     };
     document.addEventListener('click', onClick, true);
     return () => document.removeEventListener('click', onClick, true);
@@ -67,13 +64,10 @@ export const JourneyExperience: React.FC = () => {
     </div>
   );
   return (
-    <div className="driveby-screen" aria-label="DD Transport cinematic entrance">
-      <video ref={video} className="driveby-video" src="/images/lorry-drive-by.mp4"
-        autoPlay playsInline preload="auto" onEnded={() => setScreen(null)}
-        onError={() => setScreen(null)} aria-hidden="true" />
-      <div className="driveby-shade" aria-hidden="true" />
-      <div className="driveby-brand"><span>DD TRANSPORT</span><small>SIVAKASI / INDIA</small></div>
-      <div className="driveby-track" aria-hidden="true"><span /></div>
+    <div className={`wheel-intro ${screen === 'reveal' ? 'wheel-intro--reveal' : ''}`} aria-hidden="true">
+      <Suspense fallback={null}><RollingWheel onComplete={() => setScreen('reveal')} /></Suspense>
+      <div className="wheel-intro-brand"><span>DD TRANSPORT</span><small>SIVAKASI / ROAD LOGISTICS</small></div>
+      <div className="wheel-intro-line"><span /></div>
     </div>
   );
 };

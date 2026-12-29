@@ -22,6 +22,7 @@ import {
   HardHat
 } from 'lucide-react';
 import { WebsiteSettings, Vehicle, ServiceItem } from '../types';
+import { RouteExplorer } from '../components/common/RouteExplorer';
 
 interface HomePageProps {
   settings: WebsiteSettings;
@@ -168,7 +169,7 @@ export const HomePage: React.FC<HomePageProps> = ({ settings, vehicles, services
         <div className="hero-grid" aria-hidden="true" />
         <div className="hero-content">
           <div className="hero-kicker"><span className="hero-kicker-line" /> DD TRANSPORT <span className="hero-kicker-divider">/</span> SIVAKASI</div>
-          <h1>Built for the <span>long haul.</span></h1>
+          <h1>Lorry transport. <span>In motion.</span></h1>
           <p>Dedicated lorry transport for industrial, commercial and agricultural cargo across Tamil Nadu and interstate routes.</p>
           <div className="hero-actions">
             <Link to="/quote" className="hero-primary"><Truck size={19} /> Get a Quote <ArrowRight size={17} /></Link>
@@ -187,6 +188,8 @@ export const HomePage: React.FC<HomePageProps> = ({ settings, vehicles, services
           <div><MapPin size={20} /><span>Interstate routes</span></div>
         </div>
       </section>
+
+      <RouteExplorer />
 
       {/* SECTION 2: COMPANY INTRODUCTION */}
       <section className="py-16 lg:py-24 bg-white">
