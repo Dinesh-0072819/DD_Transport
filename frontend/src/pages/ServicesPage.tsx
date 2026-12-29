@@ -1,3 +1,4 @@
+import { TransportDirectoryCard } from '../components/common/TransportDirectoryCard';
 import { CorridorFeature } from '../components/common/CorridorFeature';
 import React from 'react';
 import { Link } from 'react-router-dom';
@@ -55,7 +56,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ services, settings }
   };
 
   return (
-    <div className="bg-slate-50 min-h-screen py-12">
+    <div className="transport-directory-page bg-slate-50 min-h-screen py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Page Header */}
         <div className="text-center max-w-3xl mx-auto mb-10">
@@ -69,6 +70,8 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ services, settings }
             Dedicated lorry transport for industrial, commercial and agricultural cargo across Tamil Nadu and South India.
           </p>
         </div>
+
+        <TransportDirectoryCard settings={settings} showServices />
 
         {/* Featured Showcase: 1st Route Image, then 2nd Lorry Image */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start max-w-5xl mx-auto mb-14">

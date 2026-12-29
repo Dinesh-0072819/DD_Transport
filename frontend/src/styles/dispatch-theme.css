@@ -265,3 +265,83 @@
 @media (prefers-reduced-motion: reduce) {
   .dispatch-primary, .dispatch-secondary { transition: none; }
 }
+
+/* Freight directory and public service / route pages */
+.transport-directory {
+  position: relative; overflow: hidden; margin: 0 auto 3rem; padding: clamp(1.4rem,4vw,3.5rem);
+  color: #f6ecda; border: 1px solid #826b44; border-radius: 8px;
+  background: radial-gradient(ellipse at 95% 0%,#464033 0%,#292925 38%,#202120 80%);
+  box-shadow: 0 14px 35px #17171324, inset 0 1px 0 #e5c88b55;
+}
+.transport-directory::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg,#a77c38,#f5dc9e,#b68c49,transparent); }
+.directory-kicker { display: flex; align-items: center; gap: .55rem; color: #e1bf7a; font-size: .7rem; font-weight: 700; letter-spacing: .18em; }
+.directory-heading h2 { margin: .7rem 0; font-family: Georgia,serif; font-size: clamp(2rem,4.5vw,4rem); font-weight: 400; line-height: 1.1; }
+.directory-heading h2 em { color: #e1bf7a; }
+.directory-heading p, .directory-services li span { color: #d0c9ba; }
+.directory-services, .directory-destinations { margin-top: 1.7rem; border-top: 1px solid #756140; padding-top: 1.3rem; }
+.transport-directory h3 { font-family: Georgia,serif; font-size: 1.4rem; color: #e7c88e; margin-bottom: .9rem; }
+.directory-services ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem; }
+.directory-services li { padding: .9rem 1rem; background: #ffffff08; border: 1px solid #63563e; border-radius: 5px; }
+.directory-services li strong, .directory-services li span { display: block; }
+.directory-services li strong { color: #efd49a; }
+.directory-services li span { font-size: .85rem; margin-top: .25rem; }
+.directory-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: .55rem; }
+.directory-grid a { display: flex; align-items: center; justify-content: space-between; gap: .25rem; padding: .7rem .8rem; border: 1px solid #806a43; border-radius: 4px; color: #f4e4c5; background: #252521; font-size: .86rem; transition: background .2s, border-color .2s, transform .2s; }
+.directory-grid a:hover { background: #443a28; border-color: #e1bf7a; transform: translateY(-2px); }
+.directory-grid svg { color: #d4af69; flex-shrink: 0; }
+.directory-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; border-top: 1px solid #756140; margin-top: 1.5rem; padding-top: 1.2rem; }
+.directory-footer a { display: inline-flex; align-items: center; gap: .5rem; color: #e8c883; font-weight: 600; font-size: .9rem; }
+.directory-footer a:hover { color: #fff0c8; }
+.transport-directory-page { background: #202120 !important; color: #eee5d5; }
+.transport-directory-page h1 { color: #f3e5ca; font-family: Georgia,serif; font-weight: 400; }
+.transport-directory-page .text-gray-600, .transport-directory-page .text-gray-700,
+.transport-directory-page .text-slate-500, .transport-directory-page .text-slate-700,
+.transport-directory-page .text-gray-500, .transport-directory-page .text-gray-400 { color: #c9c2b3; }
+.transport-directory-page .bg-white, .transport-directory-page .bg-slate-50,
+.transport-directory-page .bg-slate-100 { background-color: #2d2d29 !important; }
+.transport-directory-page .border-slate-200, .transport-directory-page .border-slate-100 { border-color: #5c503b !important; }
+.transport-directory-page .text-brand-navy { color: #f1e5ce; }
+.transport-directory-page .text-brand-orange, .transport-directory-page .text-emerald-700 { color: #e1bb77 !important; }
+.transport-directory-page .bg-orange-50 { background: #3b3325; }
+.transport-directory-page .text-emerald-600 { color: #d5b16e; }
+.transport-directory-page .bg-white { box-shadow: 0 8px 24px #10100f30; }
+.transport-directory-page .bg-white:hover { border-color: #ae8b50 !important; }
+.journey-screen--route {
+  background: radial-gradient(ellipse at 65% 40%,#494032,#282824 50%,#191a19);
+  animation: route-flash .55s ease-in-out both;
+}
+.journey-screen--route .journey-screen-label { color: #e1bf7a; }
+.journey-screen--route h2 { font-family: Georgia,serif; font-weight: 400; color: #f2e5cc; }
+.journey-screen--route .journey-progress { background: #6b5940; }
+.journey-screen--route .journey-progress span { background: linear-gradient(90deg,#a98042,#f2d593); }
+@media (max-width: 760px) {
+  .directory-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 480px) {
+  .directory-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .directory-services ul { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .directory-grid a, .journey-screen--route { animation: none; transition: none; }
+}
+
+/* Consistent charcoal surfaces across customer pages. */
+.public-transport-site .public-page-content { background: #202120; animation: public-page-reveal .4s ease-out both; }
+.public-transport-site .public-page-content .bg-white { background-color: #292a27; }
+.public-transport-site .public-page-content .bg-slate-50 { background-color: #242523; }
+.public-transport-site .public-page-content .bg-slate-100 { background-color: #34332d; }
+.public-transport-site .public-page-content .text-brand-navy { color: #f1e5ce; }
+.public-transport-site .public-page-content :is(.text-gray-600,.text-gray-700,.text-gray-500,.text-slate-500,.text-slate-600,.text-slate-700) { color: #c9c2b4; }
+.public-transport-site .public-page-content :is(.border-slate-200,.border-slate-100,.border-gray-200) { border-color: #5b503d; }
+.public-transport-site .public-page-content .bg-orange-50 { background-color: #3b3325; }
+.public-transport-site .public-page-content .text-brand-orange { color: #dfbb79; }
+.public-transport-site .public-page-content :is(input,select,textarea) {
+  background-color: #242522; color: #f4ead6; border-color: #736246; color-scheme: dark;
+}
+.public-transport-site .public-page-content :is(input,textarea)::placeholder { color: #aaa394; }
+.public-transport-site .public-page-content .bg-brand-orange { background-image: linear-gradient(115deg,#c5a05d,#ead094); color: #25221b; }
+.public-transport-site .public-page-content .bg-brand-orange:hover { background-image: linear-gradient(115deg,#d4b272,#f0dba6); }
+@keyframes public-page-reveal { from { opacity: .65; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .public-transport-site .public-page-content { animation: none; }
+}

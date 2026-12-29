@@ -135,7 +135,7 @@ export const App: React.FC = () => {
       {!isAdminPath && <Navbar settings={settings} />}
 
       {/* Main Routes */}
-      <div className="flex-1">
+      <div className={isAdminPath ? "flex-1" : "flex-1 public-page-content"} key={location.pathname}>
         <Routes>
           {/* Public Customer Pages */}
           <Route

@@ -1,3 +1,4 @@
+import { TransportDirectoryCard } from '../components/common/TransportDirectoryCard';
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Navigation, Clock, ShieldCheck, ArrowRight, Truck } from 'lucide-react';
@@ -129,7 +130,7 @@ export const RoutesPage: React.FC<RoutesPageProps> = ({ settings }) => {
   const displayRoutes = routes.length > 0 ? routes : defaultRoutes;
 
   return (
-    <div className="bg-slate-50 min-h-screen py-12">
+    <div className="transport-directory-page bg-slate-50 min-h-screen py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-12">
           <span className="text-xs font-bold text-brand-orange uppercase tracking-widest bg-orange-50 px-3 py-1 rounded">
@@ -142,6 +143,8 @@ export const RoutesPage: React.FC<RoutesPageProps> = ({ settings }) => {
             DD Transport operates daily Full Truck Load (FTL) services connecting Sivakasi and Kovilpatti with Coimbatore, Tiruppur, Pollachi, and all intermediate towns.
           </p>
         </div>
+
+        <TransportDirectoryCard settings={settings} />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
           {displayRoutes.map((route, idx) => (
