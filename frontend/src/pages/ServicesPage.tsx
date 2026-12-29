@@ -1,3 +1,4 @@
+import { CorridorFeature } from '../components/common/CorridorFeature';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -62,10 +63,10 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ services, settings }
             Our Logistics Capabilities
           </span>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-brand-navy mt-3">
-            Freight & Lorry Transport Services
+            Freight services
           </h1>
           <p className="text-sm text-gray-600 mt-2">
-            Specialized solutions connecting factories, agricultural processors, printing mills, and commercial industries across Sivakasi, Kovilpatti, Coimbatore, and South India.
+            Dedicated lorry transport for industrial, commercial and agricultural cargo across Tamil Nadu and South India.
           </p>
         </div>
 
@@ -73,11 +74,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ services, settings }
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start max-w-5xl mx-auto mb-14">
           {/* 1st: Route & Services Card */}
           <div className="rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-brand-navy">
-            <img
-              src="/images/dd_routes_card.png"
-              alt="DD Transport Freight Services & Sivakasi Kovilpatti Coimbatore Routes"
-              className="w-full h-auto block"
-            />
+            <CorridorFeature />
           </div>
 
           {/* 2nd: Lorry Image */}

@@ -1,3 +1,4 @@
+import { CorridorFeature } from '../components/common/CorridorFeature';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -509,19 +510,11 @@ export const HomePage: React.FC<HomePageProps> = ({ settings, vehicles, services
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start max-w-4xl mx-auto my-8">
             {/* 1st: Route Card */}
             <div className="rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-brand-navy">
-              <img
-                src="/images/dd_routes_card.png"
-                alt="DD Transport Freight Services & Sivakasi Kovilpatti Coimbatore Routes"
-                className="w-full h-auto block"
-              />
+              <CorridorFeature />
             </div>
             {/* 2nd: Lorry Image */}
             <div className="rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-brand-navy flex flex-col justify-between">
-              <img
-                src="/images/dd_lorry_only.jpg"
-                alt="DD Transport Ashok Leyland Taurus 10 Wheeler TN 28 AD 2467 - 16 to 20 Tons Capacity Loads"
-                className="w-full h-auto block"
-              />
+              <CorridorFeature />
               <div className="bg-brand-navy p-4 flex items-center justify-between border-t border-brand-orange/30">
                 <span className="text-white font-bold text-sm">
                   Ashok Leyland Taurus 10-Wheeler (TN 28 AD 2467)
