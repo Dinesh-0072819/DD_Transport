@@ -182,3 +182,37 @@
 .corridor-ends { display: flex; justify-content: space-between; gap: .5rem; font-size: .78rem; color: #e0d5c4; margin-top: .5rem; }
 .corridor-feature a { display: inline-flex; align-items: center; gap: .35rem; color: #dec398; font-size: .85rem; font-weight: 700; margin-top: 1.3rem; }
 .corridor-feature a:hover { color: white; }
+
+/* Gold and charcoal interface colours shared with the operations console.
+   Photography and logos retain their original colours. */
+:root, .public-transport-site {
+  --brand-navy: 30 31 30;
+  --brand-navy-light: 46 46 42;
+  --brand-accent: 204 169 102;
+  --brand-accent-hover: 222 191 129;
+  --primary-navy: #1e1f1e;
+  --secondary-navy: #2e2e2a;
+  --primary-orange: #cca966;
+  --premium-accent: #cca966;
+}
+.public-transport-site { --brass: #cca966; --paper: #f5f1e8; background: var(--paper); }
+#root .bg-brand-orange.text-white, #root .bg-brand-orangeHover.text-white { color: #24221c; }
+#root aside .text-brand-orange, #root .bg-brand-navy .text-brand-orange,
+#root .bg-brand-navyLight .text-brand-orange { color: #dfbe80; }
+#root .text-brand-orange:not(.public-transport-site *) { color: #795a26; }
+#root .bg-slate-50 { background-color: #f4f1e9; }
+#root .bg-slate-100 { background-color: #ece8df; }
+#root .bg-slate-200 { background-color: #dfd9cd; }
+#root .border-slate-200, #root .border-slate-300 { border-color: #d5cdbd; }
+.public-transport-site .dispatch-primary, .public-transport-site .route-detail a { background: #d4b376; border-color: #e4c78f; color: #25221c; }
+.public-transport-site .dispatch-copy h1 em { color: #dfc18b; }
+.public-transport-site .route-eyebrow { color: #795a26; }
+.public-transport-site .district-map-panel, .public-transport-site .route-detail { background-color: #262724; border-color: #615744; }
+.public-transport-site .district-quote, .public-transport-site .route-options button.selected { background: #292a25; border-color: #292a25; }
+.public-transport-site .district-selection { border-color: #ae8948; }
+.public-transport-site .district-selection svg, .public-transport-site .route-options button svg,
+.public-transport-site .route-options button b { color: #89682f; }
+.public-transport-site .route-options button.selected svg, .public-transport-site .route-options button.selected b,
+.public-transport-site .route-metrics svg, .public-transport-site .route-detail p svg { color: #dfbf83; }
+.district-area.is-selected { stroke: #e6c583; }
+.district-area.is-interactive:hover, .district-area.is-interactive:focus { stroke: #e6c583; }
