@@ -574,7 +574,7 @@ export const HomePage: React.FC<HomePageProps> = ({ settings, vehicles, services
       </section>
 
       {/* SECTION 8: CUSTOMER TESTIMONIALS */}
-      <section className="py-16 lg:py-24 bg-white">
+      <section className="testimonial-section py-16 lg:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <span className="text-brand-orange font-bold text-xs uppercase tracking-widest bg-orange-50 px-3 py-1 rounded-md">
@@ -592,7 +592,7 @@ export const HomePage: React.FC<HomePageProps> = ({ settings, vehicles, services
             {testimonials.map((item, idx) => (
               <div
                 key={idx}
-                className="bg-slate-50 border border-slate-200 p-6 rounded-xl flex flex-col justify-between"
+                className="testimonial-card bg-slate-50 border border-slate-200 p-6 rounded-xl flex flex-col justify-between"
               >
                 <p className="text-sm text-gray-700 italic leading-relaxed mb-6">
                   “{item.text}”
