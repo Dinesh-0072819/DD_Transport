@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Phone, MessageCircle, Menu, X, Truck, ShieldCheck, ChevronRight } from 'lucide-react';
+import { Phone, MessageCircle, Menu, X, Truck, ShieldCheck, ChevronRight, Volume2, VolumeX } from 'lucide-react';
 import { WebsiteSettings } from '../../types';
 
 interface NavbarProps {
@@ -10,6 +10,7 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({ settings }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [journeyStarted, setJourneyStarted] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
@@ -19,6 +20,8 @@ export const Navbar: React.FC<NavbarProps> = ({ settings }) => {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => () => document.documentElement.classList.remove('journey-awake'), []);
 
   // Close mobile menu on route change
   useEffect(() => {
@@ -36,6 +39,44 @@ export const Navbar: React.FC<NavbarProps> = ({ settings }) => {
   ];
 
   const cleanPhone = settings.primaryPhone.replace(/\D/g, '');
+
+  const startJourney = () => {
+    const next = !journeyStarted;
+    setJourneyStarted(next);
+    document.documentElement.classList.toggle('journey-awake', next);
+    // The user gesture unlocks audio. This short, synthesized ignition cue has no external asset.
+    try {
+      const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext;
+      const context = new AudioContextClass();
+      const now = context.currentTime;
+      const engine = context.createOscillator();
+      const engineGain = context.createGain();
+      engine.type = 'sawtooth';
+      engine.frequency.setValueAtTime(58, now);
+      engine.frequency.exponentialRampToValueAtTime(118, now + 0.22);
+      engine.frequency.exponentialRampToValueAtTime(72, now + 0.58);
+      engineGain.gain.setValueAtTime(0.0001, now);
+      engineGain.gain.exponentialRampToValueAtTime(0.055, now + 0.08);
+      engineGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.62);
+      engine.connect(engineGain).connect(context.destination);
+      engine.start(now);
+      engine.stop(now + 0.64);
+      const chime = context.createOscillator();
+      const chimeGain = context.createGain();
+      chime.type = 'sine';
+      chime.frequency.setValueAtTime(660, now + 0.18);
+      chime.frequency.exponentialRampToValueAtTime(990, now + 0.48);
+      chimeGain.gain.setValueAtTime(0.0001, now);
+      chimeGain.gain.setValueAtTime(0.022, now + 0.18);
+      chimeGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.72);
+      chime.connect(chimeGain).connect(context.destination);
+      chime.start(now + 0.18);
+      chime.stop(now + 0.74);
+      window.setTimeout(() => void context.close(), 1000);
+    } catch {
+      // Theme interaction remains available if the browser blocks audio.
+    }
+  };
 
   return (
     <>
@@ -107,7 +148,7 @@ export const Navbar: React.FC<NavbarProps> = ({ settings }) => {
             </Link>
 
             {/* Desktop Navigation Links */}
-            <nav className="hidden lg:flex items-center space-x-1">
+            <nav className="hidden xl:flex items-center space-x-1">
               {navLinks.map((link) => {
                 const isActive = location.pathname === link.path;
                 return (
@@ -127,7 +168,18 @@ export const Navbar: React.FC<NavbarProps> = ({ settings }) => {
             </nav>
 
             {/* Right Action CTA Button */}
-            <div className="hidden sm:flex items-center space-x-3">
+            <div className="hidden xl:flex items-center space-x-3">
+              <button
+                type="button"
+                onClick={startJourney}
+                aria-pressed={journeyStarted}
+                aria-label={journeyStarted ? 'Turn off journey sound and glow' : 'Start journey sound and glow'}
+                title={journeyStarted ? 'Journey mode on' : 'Start the journey'}
+                className={`journey-toggle ${journeyStarted ? 'is-on' : ''}`}
+              >
+                {journeyStarted ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+                <span>{journeyStarted ? 'Journey on' : 'Start journey'}</span>
+              </button>
               <Link
                 to="/quote"
                 className="relative inline-flex items-center justify-center px-5 py-2.5 text-sm font-bold text-white transition-all bg-brand-orange rounded-lg shadow-md hover:bg-brand-orangeHover hover:shadow-orange-500/30 hover:scale-[1.02] active:scale-[0.98]"
@@ -138,7 +190,12 @@ export const Navbar: React.FC<NavbarProps> = ({ settings }) => {
             </div>
 
             {/* Mobile Hamburger Button */}
-            <div className="flex lg:hidden items-center space-x-2">
+            <div className="flex xl:hidden items-center space-x-2">
+              <button type="button" onClick={startJourney} aria-pressed={journeyStarted}
+                aria-label={journeyStarted ? 'Turn off journey sound and glow' : 'Start journey sound and glow'}
+                className={`journey-toggle journey-icon ${journeyStarted ? 'is-on' : ''}`}>
+                {journeyStarted ? <Volume2 size={18} /> : <VolumeX size={18} />}
+              </button>
               <Link
                 to="/quote"
                 className="inline-flex items-center px-3 py-1.5 text-xs font-bold text-white bg-brand-orange rounded-md shadow"
@@ -159,7 +216,7 @@ export const Navbar: React.FC<NavbarProps> = ({ settings }) => {
 
         {/* Mobile Dropdown Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-brand-navy border-t border-gray-800 px-4 pt-3 pb-6 space-y-2 animate-in slide-in-from-top duration-200">
+          <div className="xl:hidden bg-brand-navy border-t border-gray-800 px-4 pt-3 pb-6 space-y-2 animate-in slide-in-from-top duration-200">
             {navLinks.map((link) => {
               const isActive = location.pathname === link.path;
               return (
@@ -181,6 +238,10 @@ export const Navbar: React.FC<NavbarProps> = ({ settings }) => {
             })}
 
             <div className="pt-4 border-t border-gray-800 flex flex-col space-y-2">
+              <button type="button" onClick={startJourney} aria-pressed={journeyStarted} className={`journey-toggle justify-center ${journeyStarted ? 'is-on' : ''}`}>
+                {journeyStarted ? <Volume2 size={16} /> : <VolumeX size={16} />}
+                {journeyStarted ? 'Journey on' : 'Start journey sound & glow'}
+              </button>
               <a
                 href={`tel:${cleanPhone}`}
                 className="flex items-center justify-center space-x-2 w-full py-2.5 bg-brand-navyLight text-white rounded-lg font-medium text-sm border border-gray-700"

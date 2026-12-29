@@ -160,81 +160,31 @@ export const HomePage: React.FC<HomePageProps> = ({ settings, vehicles, services
   return (
     <div className="bg-slate-50 text-brand-darkText">
       {/* SECTION 1: HERO SECTION */}
-      <section className="relative bg-brand-navy min-h-[640px] lg:min-h-[720px] flex items-center overflow-hidden">
-        {/* Background lorry image overlay */}
-        <div className="absolute inset-0 z-0">
-          <img
-            src="/images/dd_truck_1.jpg"
-            alt="DD Transport Ashok Leyland Lorry"
-            className="w-full h-full object-cover object-center brightness-[0.38] scale-105 transform hover:scale-100 transition-transform duration-1000"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-brand-navy via-brand-navy/85 to-transparent"></div>
-          <div className="absolute inset-0 bg-gradient-to-t from-brand-navy via-transparent to-brand-navy/50"></div>
+      <section className="transport-hero">
+        <div className="hero-photo" aria-hidden="true">
+          <img src="/images/dd_truck_action.jpg" alt="" />
         </div>
-
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
-          <div className="max-w-3xl">
-            {/* Top pill badge */}
-            <div className="inline-flex items-center space-x-2 bg-brand-orange/20 border border-brand-orange/50 px-4 py-1.5 rounded-full text-brand-orange text-xs sm:text-sm font-semibold mb-6 backdrop-blur-md">
-              <Sparkles className="w-4 h-4" />
-              <span>Sivakasi & Tamil Nadu’s Trusted Lorry Fleet Provider</span>
-            </div>
-
-            {/* Main Heading */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.15] mb-6">
-              Reliable Lorry Transport & <span className="text-brand-orange">Logistics Solutions</span>
-            </h1>
-
-            {/* Supporting Description */}
-            <p className="text-lg sm:text-xl text-gray-200 mb-8 font-normal leading-relaxed">
-              Moving Your Goods Safely, Efficiently and On Time. Dedicated Full Truck Load (FTL) services across Tamil Nadu and All-India Corridors.
-            </p>
-
-            {/* CTAs */}
-            <div className="flex flex-wrap gap-4 items-center">
-              <Link
-                to="/quote"
-                className="inline-flex items-center justify-center px-7 py-3.5 bg-brand-orange hover:bg-brand-orangeHover text-white text-base font-bold rounded-xl shadow-xl hover:shadow-orange-500/30 transition-all duration-200 transform hover:-translate-y-0.5"
-              >
-                <Truck className="w-5 h-5 mr-2.5" />
-                <span>Get a Quote</span>
-              </Link>
-              <Link
-                to="/contact"
-                className="inline-flex items-center justify-center px-7 py-3.5 bg-white/10 hover:bg-white/20 text-white text-base font-semibold rounded-xl border border-white/25 backdrop-blur-md transition-all duration-200"
-              >
-                <span>Contact Us</span>
-                <ArrowRight className="w-4 h-4 ml-2" />
-              </Link>
-              <a
-                href={`tel:${cleanPhone}`}
-                className="inline-flex items-center space-x-2 text-gray-200 hover:text-white px-3 py-2 text-sm font-medium"
-              >
-                <Phone className="w-4 h-4 text-brand-orange" />
-                <span>Call {settings.primaryPhone}</span>
-              </a>
-            </div>
-
-            {/* Highlights pill bar */}
-            <div className="mt-12 pt-8 border-t border-gray-700/60 grid grid-cols-2 sm:grid-cols-4 gap-4 text-white">
-              <div className="flex items-center space-x-2">
-                <ShieldCheck className="w-5 h-5 text-brand-orange shrink-0" />
-                <span className="text-xs sm:text-sm font-semibold">100% Safe Transit</span>
-              </div>
-              <div className="flex items-center space-x-2">
-                <Truck className="w-5 h-5 text-brand-orange shrink-0" />
-                <span className="text-xs sm:text-sm font-semibold">Taurus Multi-Axle Fleet</span>
-              </div>
-              <div className="flex items-center space-x-2">
-                <Clock className="w-5 h-5 text-brand-orange shrink-0" />
-                <span className="text-xs sm:text-sm font-semibold">Punctual Schedules</span>
-              </div>
-              <div className="flex items-center space-x-2">
-                <MapPin className="w-5 h-5 text-brand-orange shrink-0" />
-                <span className="text-xs sm:text-sm font-semibold">All-India Permits</span>
-              </div>
-            </div>
+        <div className="hero-shade" aria-hidden="true" />
+        <div className="hero-grid" aria-hidden="true" />
+        <div className="hero-content">
+          <div className="hero-kicker"><span className="hero-kicker-line" /> DD TRANSPORT <span className="hero-kicker-divider">/</span> SIVAKASI</div>
+          <h1>Built for the <span>long haul.</span></h1>
+          <p>Dedicated lorry transport for industrial, commercial and agricultural cargo across Tamil Nadu and interstate routes.</p>
+          <div className="hero-actions">
+            <Link to="/quote" className="hero-primary"><Truck size={19} /> Get a Quote <ArrowRight size={17} /></Link>
+            <Link to="/fleet" className="hero-secondary">Explore the Fleet <ArrowRight size={17} /></Link>
           </div>
+          <a href={`tel:${cleanPhone}`} className="hero-phone"><Phone size={15} /> Call {settings.primaryPhone}</a>
+        </div>
+        <div className="hero-caption" aria-hidden="true">
+          <span className="hero-caption-line" />
+          <span>DD FLEET <b> / </b> ROAD SERIES</span>
+        </div>
+        <div className="hero-bottom">
+          <div><ShieldCheck size={20} /><span>Secure transit</span></div>
+          <div><Truck size={20} /><span>Dedicated fleet</span></div>
+          <div><Clock size={20} /><span>Timely delivery</span></div>
+          <div><MapPin size={20} /><span>Interstate routes</span></div>
         </div>
       </section>
 
