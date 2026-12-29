@@ -1,42 +1,37 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Volume2, VolumeX } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { isJourneySoundEnabled, playTruckSound, setJourneySoundEnabled } from '../../services/journeyAudio';
-
-function hasEntered() {
-  try { return sessionStorage.getItem('dd_journey_entered') === 'yes'; } catch { return false; }
-}
+import { isJourneySoundEnabled, playTruckSound } from '../../services/journeyAudio';
 
 export const JourneyExperience: React.FC = () => {
   const navigate = useNavigate();
-  const [screen, setScreen] = useState<'intro' | 'entering' | 'route' | null>(() => hasEntered() ? null : 'intro');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const [screen, setScreen] = useState<'intro' | 'route' | null>(reducedMotion ? null : 'intro');
+  const video = useRef<HTMLVideoElement>(null);
   const timer = useRef<number>();
   const busy = useRef(false);
-  const enterButton = useRef<HTMLButtonElement>(null);
-
-  const finishIntro = (sound: boolean) => {
-    if (busy.current) return;
-    busy.current = true;
-    setJourneySoundEnabled(sound);
-    if (sound) playTruckSound('start');
-    try { sessionStorage.setItem('dd_journey_entered', 'yes'); } catch {}
-    setScreen('entering');
-    timer.current = window.setTimeout(() => {
-      setScreen(null);
-      busy.current = false;
-    }, 1100);
-  };
 
   useEffect(() => {
-    document.documentElement.classList.toggle('journey-awake', isJourneySoundEnabled());
-    return () => { window.clearTimeout(timer.current); };
-  }, []);
-
-  useEffect(() => {
-    if (screen === 'intro') enterButton.current?.focus();
-    document.body.style.overflow = screen ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
+    if (screen !== 'intro') return;
+    const clip = video.current;
+    if (!clip) return;
+    let active = true;
+    clip.muted = !isJourneySoundEnabled();
+    void clip.play().catch(() => {
+      // Browsers commonly block audible autoplay. Keep the visual moving.
+      if (!active) return;
+      clip.muted = true;
+      void clip.play().catch(() => setScreen(null));
+    });
+    const fallback = window.setTimeout(() => setScreen(null), 7200);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      active = false;
+      window.clearTimeout(fallback);
+      document.body.style.overflow = '';
+    };
   }, [screen]);
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
@@ -64,26 +59,21 @@ export const JourneyExperience: React.FC = () => {
   }, [navigate]);
 
   if (!screen) return null;
-  return (
-    <div className={`journey-screen journey-screen--${screen}`} role="dialog" aria-modal="true" aria-label="DD Transport journey">
-      <div className="journey-screen-photo" aria-hidden="true" />
-      <div className="journey-screen-overlay" aria-hidden="true" />
-      <div className="journey-scan" aria-hidden="true" />
-      <div className="journey-screen-top"><span>DD TRANSPORT</span><span>SIVAKASI / INDIA</span></div>
-      <div className="journey-screen-center">
-        <div className="journey-screen-label"><span /> THE ROAD EXPERIENCE</div>
-        <h2>{screen === 'route' ? 'On the road.' : 'Ready for the haul?'}</h2>
-        {screen === 'intro' ? (
-          <>
-            <p>Experience DD Transport with cinematic visuals and lorry sounds.</p>
-            <div className="journey-screen-actions">
-              <button ref={enterButton} type="button" onClick={() => finishIntro(true)}><Volume2 size={19} /> Enter with sound <ArrowRight size={17} /></button>
-              <button type="button" onClick={() => finishIntro(false)}><VolumeX size={17} /> Enter silently</button>
-            </div>
-          </>
-        ) : <div className="journey-progress" aria-label="Opening page"><span /></div>}
+  if (screen === 'route') return (
+    <div className="journey-screen journey-screen--route" aria-hidden="true">
+      <div className="journey-screen-center"><div className="journey-screen-label"><span /> DD TRANSPORT</div>
+        <h2>On the road.</h2><div className="journey-progress"><span /></div>
       </div>
-      <div className="journey-screen-bottom"><span>FLEET EXPERIENCE</span><span>● &nbsp; DD / 01</span></div>
+    </div>
+  );
+  return (
+    <div className="driveby-screen" aria-label="DD Transport cinematic entrance">
+      <video ref={video} className="driveby-video" src="/images/lorry-drive-by.mp4"
+        autoPlay playsInline preload="auto" onEnded={() => setScreen(null)}
+        onError={() => setScreen(null)} aria-hidden="true" />
+      <div className="driveby-shade" aria-hidden="true" />
+      <div className="driveby-brand"><span>DD TRANSPORT</span><small>SIVAKASI / INDIA</small></div>
+      <div className="driveby-track" aria-hidden="true"><span /></div>
     </div>
   );
 };

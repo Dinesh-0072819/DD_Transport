@@ -211,3 +211,20 @@ h1, h2, h3, h4, h5, h6 {
 @media (prefers-reduced-motion: reduce) {
   .journey-screen--entering, .journey-screen--route { animation-duration: .01ms !important; }
 }
+
+.driveby-screen { position: fixed; inset: 0; z-index: 1000; overflow: hidden; background: #101923; color: white; animation: driveby-reveal .55s 4.65s ease-in-out both; }
+.driveby-video { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.driveby-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg,rgba(9,17,27,.7),transparent 32%),linear-gradient(180deg,rgba(9,17,27,.35),transparent 25%); }
+.driveby-brand { position: absolute; left: 5%; bottom: 8%; display: flex; flex-direction: column; gap: .35rem; font-size: clamp(1.35rem,3vw,3rem); font-weight: 800; letter-spacing: -.04em; }
+.driveby-brand small { font-size: .7rem; letter-spacing: .22em; color: #ffb475; }
+.driveby-track { position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: rgba(255,255,255,.2); }
+.driveby-track span { display: block; height: 100%; background: #ff963f; transform-origin: left; animation: journey-load 5.2s linear both; }
+.journey-screen--route { background: linear-gradient(110deg,#101923,#20334a); }
+@keyframes driveby-reveal { from { opacity: 1; } to { opacity: 0; } }
+@media (max-width: 700px) {
+  .driveby-video { object-fit: contain; }
+  .driveby-brand { bottom: 7%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .driveby-screen { display: none; }
+}

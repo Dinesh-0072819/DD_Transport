@@ -1,7 +1,7 @@
 // Short, locally synthesized truck effects. Audio starts only after a user gesture.
 let audioContext: AudioContext | undefined;
 let enabled = false;
-try { enabled = sessionStorage.getItem('dd_journey_sound') === 'on'; } catch {}
+try { enabled = sessionStorage.getItem('dd_journey_sound') !== 'off'; } catch {}
 
 export const isJourneySoundEnabled = () => enabled;
 
