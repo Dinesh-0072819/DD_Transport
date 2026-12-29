@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Phone, MessageCircle, Menu, X, Truck, ShieldCheck, ChevronRight, Volume2, VolumeX, Sun, Moon, SlidersHorizontal, Check } from 'lucide-react';
+import { Phone, MessageCircle, Menu, X, Truck, ChevronRight } from 'lucide-react';
 import { WebsiteSettings } from '../../types';
-import { isJourneySoundEnabled, setJourneySoundEnabled, playTruckSound } from '../../services/journeyAudio';
 
 interface NavbarProps {
   settings: WebsiteSettings;
@@ -11,38 +10,7 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({ settings }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [journeyStarted, setJourneyStarted] = useState(isJourneySoundEnabled);
-  const [nightRoad, setNightRoad] = useState(() => {
-    try { return localStorage.getItem('dd_road_lighting') === 'night'; } catch { return false; }
-  });
   const location = useLocation();
-  const [controlsOpen, setControlsOpen] = useState(false);
-  const [motion, setMotion] = useState(() => {
-    try { return localStorage.getItem('dd_road_motion') !== 'off'; } catch { return true; }
-  });
-  const controlsRef = React.useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    document.documentElement.classList.toggle('road-motion-off', !motion);
-    try { localStorage.setItem('dd_road_motion', motion ? 'on' : 'off'); } catch {}
-    return () => document.documentElement.classList.remove('road-motion-off');
-  }, [motion]);
-  useEffect(() => {
-    if (!controlsOpen) return;
-    const outside = (e: MouseEvent) => { if (!controlsRef.current?.contains(e.target as Node)) setControlsOpen(false); };
-    const escape = (e: KeyboardEvent) => { if (e.key === 'Escape') setControlsOpen(false); };
-    document.addEventListener('mousedown', outside);
-    document.addEventListener('keydown', escape);
-    return () => { document.removeEventListener('mousedown', outside); document.removeEventListener('keydown', escape); };
-  }, [controlsOpen]);
-  useEffect(() => { setControlsOpen(false); }, [location.pathname]);
-
-  useEffect(() => {
-    document.documentElement.classList.toggle('night-road', nightRoad);
-    try { localStorage.setItem('dd_road_lighting', nightRoad ? 'night' : 'day'); } catch {}
-    return () => document.documentElement.classList.remove('night-road');
-  }, [nightRoad]);
-
-  const toggleRoadLighting = () => setNightRoad(value => !value);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -50,12 +18,6 @@ export const Navbar: React.FC<NavbarProps> = ({ settings }) => {
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  useEffect(() => {
-    const sync = () => setJourneyStarted(isJourneySoundEnabled());
-    window.addEventListener('dd-journey-sound', sync);
-    return () => window.removeEventListener('dd-journey-sound', sync);
   }, []);
 
   // Close mobile menu on route change
@@ -74,12 +36,6 @@ export const Navbar: React.FC<NavbarProps> = ({ settings }) => {
   ];
 
   const cleanPhone = settings.primaryPhone.replace(/\D/g, '');
-
-  const startJourney = () => {
-    const next = !isJourneySoundEnabled();
-    setJourneySoundEnabled(next);
-    if (next) playTruckSound('start');
-  };
 
   return (
     <>
@@ -171,24 +127,6 @@ export const Navbar: React.FC<NavbarProps> = ({ settings }) => {
             </nav>
 
             {/* Right Action CTA Button */}
-            <div className="road-controls" ref={controlsRef}>
-              <button type="button" className="road-controls-trigger" aria-expanded={controlsOpen}
-                aria-controls="road-controls-panel" aria-label="Road controls" onClick={() => setControlsOpen(open => !open)}>
-                <SlidersHorizontal size={17} /><span>Road controls</span>
-              </button>
-              {controlsOpen && <div className="road-controls-panel" id="road-controls-panel">
-                <strong>Road controls</strong>
-                <button type="button" onClick={toggleRoadLighting} aria-pressed={nightRoad}>
-                  {nightRoad ? <Moon size={18} /> : <Sun size={18} />}<span>Night lighting</span>{nightRoad && <Check size={16} />}
-                </button>
-                <button type="button" onClick={startJourney} aria-pressed={journeyStarted}>
-                  {journeyStarted ? <Volume2 size={18} /> : <VolumeX size={18} />}<span>Engine sound</span>{journeyStarted && <Check size={16} />}
-                </button>
-                <button type="button" onClick={() => setMotion(value => !value)} aria-pressed={motion}>
-                  <span className="motion-icon">↝</span><span>Journey animation</span>{motion && <Check size={16} />}
-                </button>
-              </div>}
-            </div>
             <div className="desktop-transport-actions hidden xl:flex items-center space-x-3">
               <Link
                 to="/quote"
@@ -243,10 +181,6 @@ export const Navbar: React.FC<NavbarProps> = ({ settings }) => {
             })}
 
             <div className="pt-4 border-t border-gray-800 flex flex-col space-y-2">
-              <button type="button" onClick={startJourney} aria-pressed={journeyStarted} className={`journey-toggle justify-center ${journeyStarted ? 'is-on' : ''}`}>
-                {journeyStarted ? <Volume2 size={16} /> : <VolumeX size={16} />}
-                {journeyStarted ? 'Sound on' : 'Turn on journey sound'}
-              </button>
               <a
                 href={`tel:${cleanPhone}`}
                 className="flex items-center justify-center space-x-2 w-full py-2.5 bg-brand-navyLight text-white rounded-lg font-medium text-sm border border-gray-700"

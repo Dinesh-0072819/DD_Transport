@@ -6,7 +6,7 @@ const RollingWheel = lazy(() => import('./RollingWheel').then(module => ({ defau
 export const JourneyExperience: React.FC = () => {
   const navigate = useNavigate();
   const [screen, setScreen] = useState<'intro' | 'route' | 'reveal' | null>(() =>
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches || (() => { try { return localStorage.getItem('dd_road_motion') === 'off'; } catch { return false; } })() ? null : 'intro');
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches ? null : 'intro');
   const timer = useRef<number>();
   const busy = useRef(false);
 
@@ -39,7 +39,7 @@ export const JourneyExperience: React.FC = () => {
       const url = new URL(link.href, window.location.href);
       if (url.origin !== window.location.origin || !['http:', 'https:'].includes(url.protocol) ||
           url.pathname.startsWith('/admin') || (url.pathname === window.location.pathname && url.search === window.location.search)) return;
-      if (document.documentElement.classList.contains('road-motion-off') || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       event.preventDefault();
       event.stopPropagation();
       busy.current = true;
