@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Phone, MessageCircle, Menu, X, Truck, ShieldCheck, ChevronRight, Volume2, VolumeX, Sun, Moon } from 'lucide-react';
+import { Phone, MessageCircle, Menu, X, Truck, ShieldCheck, ChevronRight, Volume2, VolumeX, Sun, Moon, SlidersHorizontal, Check } from 'lucide-react';
 import { WebsiteSettings } from '../../types';
 import { isJourneySoundEnabled, setJourneySoundEnabled, playTruckSound } from '../../services/journeyAudio';
 
@@ -16,6 +16,25 @@ export const Navbar: React.FC<NavbarProps> = ({ settings }) => {
     try { return localStorage.getItem('dd_road_lighting') === 'night'; } catch { return false; }
   });
   const location = useLocation();
+  const [controlsOpen, setControlsOpen] = useState(false);
+  const [motion, setMotion] = useState(() => {
+    try { return localStorage.getItem('dd_road_motion') !== 'off'; } catch { return true; }
+  });
+  const controlsRef = React.useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    document.documentElement.classList.toggle('road-motion-off', !motion);
+    try { localStorage.setItem('dd_road_motion', motion ? 'on' : 'off'); } catch {}
+    return () => document.documentElement.classList.remove('road-motion-off');
+  }, [motion]);
+  useEffect(() => {
+    if (!controlsOpen) return;
+    const outside = (e: MouseEvent) => { if (!controlsRef.current?.contains(e.target as Node)) setControlsOpen(false); };
+    const escape = (e: KeyboardEvent) => { if (e.key === 'Escape') setControlsOpen(false); };
+    document.addEventListener('mousedown', outside);
+    document.addEventListener('keydown', escape);
+    return () => { document.removeEventListener('mousedown', outside); document.removeEventListener('keydown', escape); };
+  }, [controlsOpen]);
+  useEffect(() => { setControlsOpen(false); }, [location.pathname]);
 
   useEffect(() => {
     document.documentElement.classList.toggle('night-road', nightRoad);
@@ -132,7 +151,7 @@ export const Navbar: React.FC<NavbarProps> = ({ settings }) => {
             </Link>
 
             {/* Desktop Navigation Links */}
-            <nav className="hidden xl:flex items-center space-x-1">
+            <nav className="desktop-transport-nav hidden xl:flex items-center space-x-1">
               {navLinks.map((link) => {
                 const isActive = location.pathname === link.path;
                 return (
@@ -152,23 +171,25 @@ export const Navbar: React.FC<NavbarProps> = ({ settings }) => {
             </nav>
 
             {/* Right Action CTA Button */}
-            <button type="button" className="road-light-toggle" onClick={toggleRoadLighting}
-              aria-pressed={nightRoad} aria-label={nightRoad ? 'Switch to daylight theme' : 'Switch to night road theme'}
-              title={nightRoad ? 'Daylight theme' : 'Night road theme'}>
-              {nightRoad ? <Sun size={18} /> : <Moon size={18} />}
-            </button>
-            <div className="hidden xl:flex items-center space-x-3">
-              <button
-                type="button"
-                onClick={startJourney}
-                aria-pressed={journeyStarted}
-                aria-label={journeyStarted ? 'Turn off journey sound' : 'Turn on journey sound'}
-                title={journeyStarted ? 'Journey mode on' : 'Start the journey'}
-                className={`journey-toggle ${journeyStarted ? 'is-on' : ''}`}
-              >
-                {journeyStarted ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
-                <span>{journeyStarted ? 'Sound on' : 'Sound off'}</span>
+            <div className="road-controls" ref={controlsRef}>
+              <button type="button" className="road-controls-trigger" aria-expanded={controlsOpen}
+                aria-controls="road-controls-panel" aria-label="Road controls" onClick={() => setControlsOpen(open => !open)}>
+                <SlidersHorizontal size={17} /><span>Road controls</span>
               </button>
+              {controlsOpen && <div className="road-controls-panel" id="road-controls-panel">
+                <strong>Road controls</strong>
+                <button type="button" onClick={toggleRoadLighting} aria-pressed={nightRoad}>
+                  {nightRoad ? <Moon size={18} /> : <Sun size={18} />}<span>Night lighting</span>{nightRoad && <Check size={16} />}
+                </button>
+                <button type="button" onClick={startJourney} aria-pressed={journeyStarted}>
+                  {journeyStarted ? <Volume2 size={18} /> : <VolumeX size={18} />}<span>Engine sound</span>{journeyStarted && <Check size={16} />}
+                </button>
+                <button type="button" onClick={() => setMotion(value => !value)} aria-pressed={motion}>
+                  <span className="motion-icon">↝</span><span>Journey animation</span>{motion && <Check size={16} />}
+                </button>
+              </div>}
+            </div>
+            <div className="desktop-transport-actions hidden xl:flex items-center space-x-3">
               <Link
                 to="/quote"
                 className="relative inline-flex items-center justify-center px-5 py-2.5 text-sm font-bold text-white transition-all bg-brand-orange rounded-lg shadow-md hover:bg-brand-orangeHover hover:shadow-orange-500/30 hover:scale-[1.02] active:scale-[0.98]"
@@ -179,12 +200,7 @@ export const Navbar: React.FC<NavbarProps> = ({ settings }) => {
             </div>
 
             {/* Mobile Hamburger Button */}
-            <div className="flex xl:hidden items-center space-x-2">
-              <button type="button" onClick={startJourney} aria-pressed={journeyStarted}
-                aria-label={journeyStarted ? 'Turn off journey sound' : 'Turn on journey sound'}
-                className={`journey-toggle journey-icon ${journeyStarted ? 'is-on' : ''}`}>
-                {journeyStarted ? <Volume2 size={18} /> : <VolumeX size={18} />}
-              </button>
+            <div className="mobile-transport-actions flex xl:hidden items-center space-x-2">
               <Link
                 to="/quote"
                 className="inline-flex items-center px-3 py-1.5 text-xs font-bold text-white bg-brand-orange rounded-md shadow"
@@ -205,7 +221,7 @@ export const Navbar: React.FC<NavbarProps> = ({ settings }) => {
 
         {/* Mobile Dropdown Drawer */}
         {mobileMenuOpen && (
-          <div className="xl:hidden bg-brand-navy border-t border-gray-800 px-4 pt-3 pb-6 space-y-2 animate-in slide-in-from-top duration-200">
+          <div className="mobile-transport-drawer xl:hidden bg-brand-navy border-t border-gray-800 px-4 pt-3 pb-6 space-y-2 animate-in slide-in-from-top duration-200">
             {navLinks.map((link) => {
               const isActive = location.pathname === link.path;
               return (

@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { WebsiteSettings, Vehicle, ServiceItem } from '../types';
 import { RouteExplorer } from '../components/common/RouteExplorer';
+import { DistrictExplorer } from '../components/common/DistrictExplorer';
 
 interface HomePageProps {
   settings: WebsiteSettings;
@@ -169,8 +170,8 @@ export const HomePage: React.FC<HomePageProps> = ({ settings, vehicles, services
         <div className="hero-grid" aria-hidden="true" />
         <div className="hero-content">
           <div className="hero-kicker"><span className="hero-kicker-line" /> DD TRANSPORT <span className="hero-kicker-divider">/</span> SIVAKASI</div>
-          <h1>Lorry transport. <span>In motion.</span></h1>
-          <p>Dedicated lorry transport for industrial, commercial and agricultural cargo across Tamil Nadu and interstate routes.</p>
+          <h1>Freight across <span>Tamil Nadu.</span></h1>
+          <p>Dedicated lorries for industrial, commercial and agricultural loads. Explore districts, compare freight corridors and request a quote for your next dispatch.</p>
           <div className="hero-actions">
             <Link to="/quote" className="hero-primary"><Truck size={19} /> Get a Quote <ArrowRight size={17} /></Link>
             <Link to="/fleet" className="hero-secondary">Explore the Fleet <ArrowRight size={17} /></Link>
@@ -189,6 +190,7 @@ export const HomePage: React.FC<HomePageProps> = ({ settings, vehicles, services
         </div>
       </section>
 
+      <DistrictExplorer />
       <RouteExplorer />
 
       {/* SECTION 2: COMPANY INTRODUCTION */}

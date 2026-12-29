@@ -341,3 +341,98 @@ h1, h2, h3, h4, h5, h6 {
   .wheel-intro-brand { top: 1%; left: 3%; }
   .wheel-intro-brand small { display: none; }
 }
+
+/* Tamil Nadu district atlas */
+.wheel-state-map { inset: 3% 1%; width: 98%; height: 94%; display: grid; place-items: center; }
+.district-map { display: block; width: 100%; height: 100%; overflow: hidden; }
+.wheel-state-map .district-map { filter: drop-shadow(0 0 9px rgba(131,195,217,.12)); }
+.district-name { fill: #f7f0e5; stroke: #20394b; stroke-width: .65; paint-order: stroke; font-family: 'Inter', sans-serif; font-weight: 650; letter-spacing: 0; }
+.district-area { transition: fill .2s ease; }
+.district-area.is-interactive { cursor: pointer; }
+.district-area.is-interactive:hover, .district-area.is-interactive:focus { fill: #795537; stroke: #ffbb79; outline: none; }
+.district-area.is-selected { stroke: #ffb36f; stroke-width: 1.3; }
+.wheel-intro { background: radial-gradient(ellipse at 50% 40%,#294456,#132536 60%,#0d1927); }
+.wheel-intro::before { background-image: linear-gradient(#94bbc912 1px,transparent 1px),linear-gradient(90deg,#94bbc912 1px,transparent 1px); background-size: 44px 44px; }
+.wheel-scene:has(.wheel-fallback)::before { content: none; }
+.district-explorer { padding: clamp(2.5rem,6vw,6rem) 1.5rem; background: #e9e7e0; color: #182b3b; border-bottom: 1px solid #c9cfcf; }
+.district-explorer-inner { max-width: 1360px; margin: auto; display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(1.5rem,5vw,5rem); align-items: center; }
+.district-explorer-copy h2 { font-size: clamp(2.3rem,4.5vw,4.5rem); font-weight: 800; line-height: 1; letter-spacing: -.06em; margin: .9rem 0; }
+.district-explorer-copy p { color: #52616a; line-height: 1.65; max-width: 34rem; margin-bottom: 1.5rem; }
+.district-explorer-copy label { display: block; font-size: .75rem; font-weight: 750; text-transform: uppercase; letter-spacing: .1em; margin-bottom: .5rem; }
+.district-explorer-copy select { width: 100%; max-width: 26rem; padding: .85rem 1rem; border: 1px solid #a8b2b8; border-radius: 6px; background: #fffdf8; color: #172b3b; }
+.district-selection { display: flex; align-items: center; gap: .85rem; margin: 1.25rem 0; padding: 1rem; border-left: 3px solid #d96b28; background: #f5f2eb; max-width: 26rem; }
+.district-selection svg { color: #b9521a; }
+.district-selection small, .district-selection strong { display: block; }
+.district-selection small { color: #586771; font-size: .72rem; }
+.district-selection strong { font-size: 1.15rem; }
+.district-quote { display: inline-flex; align-items: center; gap: .7rem; background: #193449; color: white; padding: .9rem 1.2rem; border-radius: 5px; font-weight: 700; }
+.district-quote:hover { background: #294e65; }
+.district-map-panel { position: relative; height: clamp(420px,55vw,690px); overflow: hidden; border-radius: 12px; background-color: #152d3e; background-image: linear-gradient(#abc8d213 1px,transparent 1px),linear-gradient(90deg,#abc8d213 1px,transparent 1px); background-size: 32px 32px; border: 1px solid #416073; }
+.district-map-panel .district-map { padding: 12px 12px 30px; }
+.district-zoom { position: absolute; top: 12px; right: 12px; display: flex; flex-direction: column; border: 1px solid #547083; border-radius: 6px; overflow: hidden; }
+.district-zoom button { display: grid; place-items: center; width: 36px; height: 36px; color: #fff; background: #244357; border-bottom: 1px solid #547083; }
+.district-zoom button:hover { background: #376078; }
+.district-zoom button:disabled { opacity: .45; cursor: default; }
+.district-map-credit { position: absolute; bottom: 8px; left: 12px; color: #a8bec8; font-size: .65rem; }
+.transport-hero h1 { max-width: 10ch; }
+header.sticky { background-color: #14293b; }
+footer { border-top: 3px solid #d96b28; }
+@media (max-width: 800px) {
+  .district-explorer-inner { grid-template-columns: 1fr; }
+  .district-map-panel { height: min(135vw,650px); min-height: 400px; }
+}
+@media (max-width: 700px) {
+  .wheel-state-map { inset: 5% 1%; width: 98%; height: 90%; }
+}
+
+/* Shared transport controls and road lighting */
+.road-controls { position: relative; margin-left: auto; margin-right: .8rem; }
+.road-controls-trigger { display: inline-flex; align-items: center; gap: .5rem; color: #f4f1e8; border: 1px solid #526474; border-radius: 6px; padding: .65rem .8rem; font-size: .75rem; font-weight: 700; white-space: nowrap; }
+.road-controls-trigger svg { color: #ffa35f; }
+.road-controls-trigger:hover, .road-controls-trigger[aria-expanded=true] { background: #294559; border-color: #ff9b51; }
+.road-controls-panel { position: absolute; right: 0; top: calc(100% + .65rem); z-index: 60; width: 230px; padding: .75rem; border: 1px solid #526c7d; border-radius: 9px; background: #182e40; color: #fff; box-shadow: 0 15px 40px #101d3544; }
+.road-controls-panel > strong { display: block; padding: .35rem .5rem .65rem; font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; color: #ffad6e; }
+.road-controls-panel button { display: flex; align-items: center; gap: .65rem; padding: .7rem .5rem; width: 100%; text-align: left; border-top: 1px solid #ffffff19; font-size: .84rem; }
+.road-controls-panel button span:nth-child(2) { flex: 1; }
+.road-controls-panel button[aria-pressed=true] { color: #ffb577; }
+.road-controls-panel button:hover { background: #ffffff0c; }
+.motion-icon { width: 18px; font-size: 1.3rem; line-height: 1; }
+.public-transport-site .district-explorer, .public-transport-site .route-explorer { transition: background .3s, color .3s; }
+.night-road .public-transport-site .district-explorer, .night-road .public-transport-site .route-explorer { background: #182a39; color: #edf2f4; border-color: #385166; }
+.night-road .district-explorer-copy p, .night-road .route-explorer-heading p { color: #b5c7d1; }
+.night-road .district-selection { background: #243c4e; }
+.night-road .district-selection small { color: #bacbd3; }
+.night-road .district-explorer-copy select { background: #243c4e; color: #fff; border-color: #557084; }
+.night-road .public-transport-site .bg-white:not(header *):not(footer *),
+.night-road .public-transport-site .bg-slate-100,
+.night-road .public-transport-site .bg-slate-50 { background-color: #203546; color: #e9f0f4; border-color: #3c5364; }
+.night-road .public-transport-site .text-brand-navy,
+.night-road .public-transport-site .text-gray-700,
+.night-road .public-transport-site .text-gray-600,
+.night-road .public-transport-site .text-gray-500 { color: #d7e4eb; }
+.night-road .public-transport-site .route-options button { background: #243e50; color: #e5eef3; border-color: #496376; }
+.night-road .public-transport-site .route-options button.selected { border-color: #ff9c56; }
+.night-road .public-transport-site input, .night-road .public-transport-site textarea, .night-road .public-transport-site select { color: #e6eef3; background-color: #243c4e; border-color: #526c7d; }
+.road-motion-off *, .road-motion-off *::before, .road-motion-off *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+@media (max-width: 1439px) {
+  .desktop-transport-nav, .desktop-transport-actions { display: none !important; }
+  .mobile-transport-actions, .mobile-transport-drawer { display: flex; }
+  .mobile-transport-drawer { flex-direction: column; }
+}
+@media (min-width: 1440px) {
+  .mobile-transport-actions, .mobile-transport-drawer { display: none !important; }
+}
+@media (max-width: 600px) {
+  .road-controls { margin-right: .35rem; }
+  .road-controls-trigger { padding: .6rem; }
+  .road-controls-trigger span { display: none; }
+}
+.district-map-credit:hover { color: #fff; text-decoration: underline; }
+@media (max-width: 480px) {
+  header.sticky .group > div:last-child > span:last-child { display: none; }
+  header.sticky .group > div:last-child > span:first-child { font-size: 1rem; white-space: nowrap; }
+  header.sticky .group > div:first-child { width: 36px; height: 36px; }
+  header.sticky > div:first-child { padding-left: .65rem; padding-right: .65rem; }
+  header.sticky .group { gap: .35rem; }
+  .mobile-transport-actions { gap: .25rem; }
+}

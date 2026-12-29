@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
+import { DistrictMap } from './DistrictMap';
 
 interface RollingWheelProps { onComplete: () => void }
 
@@ -140,10 +141,7 @@ export const RollingWheel: React.FC<RollingWheelProps> = ({ onComplete }) => {
   return (
     <div className="wheel-scene" aria-hidden="true">
       <div ref={host} className="wheel-canvas" />
-      <picture className="wheel-state-map">
-        <source media="(max-width: 700px)" srcSet="/images/tamil-nadu-road-map-mobile.svg" />
-        <img src="/images/tamil-nadu-road-map.svg" alt="" />
-      </picture>
+      <div className="wheel-state-map"><DistrictMap /></div>
       {fallback && <div className="wheel-fallback"><span /></div>}
     </div>
   );

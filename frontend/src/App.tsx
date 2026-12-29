@@ -129,7 +129,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className={`flex flex-col min-h-screen ${isAdminPath ? '' : 'public-transport-site'}`}>
       {!isAdminPath && <JourneyExperience />}
       {/* Show Public Header on Customer Pages */}
       {!isAdminPath && <Navbar settings={settings} />}
